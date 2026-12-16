@@ -1,0 +1,17 @@
+{
+  "Word2Vec Google News": {
+    "KMeans accuracy (corpus entier)": 0.901,
+    "LogReg accuracy (test)": 0.961,
+    "LogReg F1 macro (test)": 0.959
+  },
+  "Word2Vec BBC": {
+    "KMeans accuracy (corpus entier)": 0.946,
+    "LogReg accuracy (test)": 0.98,
+    "LogReg F1 macro (test)": 0.98
+  },
+  "fastText BBC": {
+    "KMeans accuracy (corpus entier)": 0.931,
+    "LogReg accuracy (test)": 0.978,
+    "LogReg F1 macro (test)": 0.978
+  }
+}

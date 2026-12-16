@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "hconcat": [{"layer": [{"mark": {"type": "circle", "size": 110}, "encoding": {"color": {"field": "role", "type": "nominal"}, "tooltip": [{"field": "word", "type": "nominal"}, {"field": "role", "type": "nominal"}, {"field": "cosine", "format": ".3f", "type": "quantitative"}], "x": {"field": "x", "title": "PCA 1", "type": "quantitative"}, "y": {"field": "y", "title": "PCA 2", "type": "quantitative"}}, "name": "view_fe2901895717b79b_0"}, {"mark": {"type": "text", "align": "left", "dx": 7, "dy": 3, "fontSize": 12}, "encoding": {"text": {"field": "word", "type": "nominal"}, "tooltip": [{"field": "word", "type": "nominal"}, {"field": "role", "type": "nominal"}, {"field": "cosine", "format": ".3f", "type": "quantitative"}], "x": {"field": "x", "title": "PCA 1", "type": "quantitative"}, "y": {"field": "y", "title": "PCA 2", "type": "quantitative"}}}], "data": {"name": "data-3a95b49a9c4f1c71fd807473e81a31f0"}, "height": 380, "title": "\u00ab football \u00bb - Google News", "width": 380}, {"layer": [{"mark": {"type": "circle", "size": 110}, "encoding": {"color": {"field": "role", "type": "nominal"}, "tooltip": [{"field": "word", "type": "nominal"}, {"field": "role", "type": "nominal"}, {"field": "cosine", "format": ".3f", "type": "quantitative"}], "x": {"field": "x", "title": "PCA 1", "type": "quantitative"}, "y": {"field": "y", "title": "PCA 2", "type": "quantitative"}}, "name": "view_2f447f4531ca741a_1"}, {"mark": {"type": "text", "align": "left", "dx": 7, "dy": 3, "fontSize": 12}, "encoding": {"text": {"field": "word", "type": "nominal"}, "tooltip": [{"field": "word", "type": "nominal"}, {"field": "role", "type": "nominal"}, {"field": "cosine", "format": ".3f", "type": "quantitative"}], "x": {"field": "x", "title": "PCA 1", "type": "quantitative"}, "y": {"field": "y", "title": "PCA 2", "type": "quantitative"}}}], "data": {"name": "data-d9b98ff9a9e3edee0fb861596c1e548a"}, "height": 380, "title": "\u00ab football \u00bb - Word2Vec BBC", "width": 380}], "params": [{"name": "zoom_12", "select": {"type": "interval"}, "bind": "scales", "views": ["view_fe2901895717b79b_0"]}, {"name": "zoom_13", "select": {"type": "interval"}, "bind": "scales", "views": ["view_2f447f4531ca741a_1"]}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-3a95b49a9c4f1c71fd807473e81a31f0": [{"x": 0.26081107189023955, "y": -0.04401950377132152, "word": "football", "role": "requ\u00eate", "cosine": 1.0}, {"x": -0.03217954195929354, "y": 0.3329965655208735, "word": "soccer", "role": "voisin", "cosine": 0.731354832649231}, {"x": 0.30824032862472156, "y": -0.3064852036892144, "word": "fooball", "role": "voisin", "cosine": 0.7139959335327148}, {"x": 1.359568098414895, "y": 0.4811226184576956, "word": "Football", "role": "voisin", "cosine": 0.7124834060668945}, {"x": -1.0950358519890842, "y": 0.12336270273677559, "word": "basketball", "role": "voisin", "cosine": 0.668246865272522}, {"x": 0.46842173271930837, "y": 0.04713430069171921, "word": "footbal", "role": "voisin", "cosine": 0.6649289727210999}, {"x": -0.7635718069617798, "y": 1.4622809567309931, "word": "athletics", "role": "voisin", "cosine": 0.6265192627906799}, {"x": -0.6187456974294987, "y": -2.0630891493001347, "word": "gridiron", "role": "voisin", "cosine": 0.6191604733467102}, {"x": -0.9970341412494589, "y": -0.2092227673726811, "word": "baseball", "role": "voisin", "cosine": 0.6162001490592957}, {"x": 0.02808963431666829, "y": -0.4274828951830517, "word": "footballl", "role": "voisin", "cosine": 0.6069177985191345}, {"x": -0.5358406703655908, "y": 0.6690957743636042, "word": "sports", "role": "voisin", "cosine": 0.5927178859710693}, {"x": 2.1585084101938543, "y": -0.16965915397379414, "word": "footballing", "role": "voisin", "cosine": 0.5805955529212952}, {"x": -0.5412315662049813, "y": 0.10396575478853738, "word": "coaches", "role": "voisin", "cosine": 0.5791539549827576}], "data-d9b98ff9a9e3edee0fb861596c1e548a": [{"x": 3.890726132985464, "y": 0.20575197163777165, "word": "football", "role": "requ\u00eate", "cosine": 1.0}, {"x": 0.017812170764637533, "y": -1.013408545614794, "word": "sculthorpe", "role": "voisin", "cosine": 0.5304794311523438}, {"x": -0.4304182021854432, "y": 0.7240845170715541, "word": "fancies", "role": "voisin", "cosine": 0.5130189657211304}, {"x": -0.36924870784442104, "y": 0.8674811706991318, "word": "nfl", "role": "voisin", "cosine": 0.5096890926361084}, {"x": -0.4492407980704917, "y": 0.5541496281416702, "word": "hkrfu", "role": "voisin", "cosine": 0.5032118558883667}, {"x": -0.37175367986439173, "y": -0.12914822555520913, "word": "sanchez", "role": "voisin", "cosine": 0.5027571320533752}, {"x": -0.19690599632718098, "y": -0.39888467132114047, "word": "ibrox", "role": "voisin", "cosine": 0.4987862706184387}, {"x": -0.21034395349874885, "y": -1.2220979654011996, "word": "understands", "role": "voisin", "cosine": 0.4984055161476135}, {"x": -0.26883702100910645, "y": -0.5344210027522198, "word": "disgrace", "role": "voisin", "cosine": 0.49713239073753357}, {"x": -0.2970876179573448, "y": -0.13398460334101703, "word": "refereed", "role": "voisin", "cosine": 0.4960117042064667}, {"x": -0.33505263711983246, "y": 0.571694840748608, "word": "decorated", "role": "voisin", "cosine": 0.4945405125617981}, {"x": -0.45851444610819847, "y": -0.19085156792663643, "word": "reverend", "role": "voisin", "cosine": 0.4919304847717285}, {"x": -0.5211352437649416, "y": 0.6996344536134813, "word": "gripping", "role": "voisin", "cosine": 0.4901358187198639}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

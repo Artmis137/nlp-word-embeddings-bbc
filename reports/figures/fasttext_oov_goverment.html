@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "layer": [{"mark": {"type": "circle", "size": 110}, "encoding": {"color": {"field": "role", "type": "nominal"}, "tooltip": [{"field": "word", "type": "nominal"}, {"field": "role", "type": "nominal"}, {"field": "cosine", "format": ".3f", "type": "quantitative"}], "x": {"field": "x", "title": "PCA 1", "type": "quantitative"}, "y": {"field": "y", "title": "PCA 2", "type": "quantitative"}}, "name": "view_15cb2373e5d9f2f7_0"}, {"mark": {"type": "text", "align": "left", "dx": 7, "dy": 3, "fontSize": 12}, "encoding": {"text": {"field": "word", "type": "nominal"}, "tooltip": [{"field": "word", "type": "nominal"}, {"field": "role", "type": "nominal"}, {"field": "cosine", "format": ".3f", "type": "quantitative"}], "x": {"field": "x", "title": "PCA 1", "type": "quantitative"}, "y": {"field": "y", "title": "PCA 2", "type": "quantitative"}}}], "data": {"name": "data-462aede0b6c01ba503db021383e753c9"}, "height": 380, "params": [{"name": "zoom_14", "select": {"type": "interval"}, "bind": "scales", "views": ["view_15cb2373e5d9f2f7_0"]}], "title": "fastText BBC - faute \u00ab goverment \u00bb", "width": 380, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-462aede0b6c01ba503db021383e753c9": [{"x": 0.22167483887394973, "y": -0.10591274801734718, "word": "goverment", "role": "requ\u00eate (OOV)", "cosine": 1.0}, {"x": 2.6861317281408117, "y": 1.422851413190102, "word": "government", "role": "voisin", "cosine": 0.8546552658081055}, {"x": 2.4759788418272226, "y": 1.3175089158248652, "word": "governments", "role": "voisin", "cosine": 0.7849029302597046}, {"x": 2.140454698745447, "y": 0.7235704219881776, "word": "governmental", "role": "voisin", "cosine": 0.783031702041626}, {"x": 3.5186865665277183, "y": -1.0903648124313632, "word": "govern", "role": "voisin", "cosine": 0.7568320631980896}, {"x": -2.247333365804844, "y": 0.19249643283133994, "word": "garment", "role": "voisin", "cosine": 0.7236058712005615}, {"x": -1.9223134814985998, "y": -0.028727926193379407, "word": "judgment", "role": "voisin", "cosine": 0.7151982188224792}, {"x": -1.0957843063060158, "y": 0.04448523641693556, "word": "abandonment", "role": "voisin", "cosine": 0.7138350605964661}, {"x": -2.2991626822397806, "y": -0.011880650709906074, "word": "segment", "role": "voisin", "cosine": 0.7122185826301575}, {"x": -1.7842472764817743, "y": -0.709796317869411, "word": "empowerment", "role": "voisin", "cosine": 0.7112610340118408}, {"x": -1.7835107647457176, "y": 0.3122080289480017, "word": "amendment", "role": "voisin", "cosine": 0.7048490643501282}, {"x": -2.3087664634492335, "y": 0.02715791390093998, "word": "augment", "role": "voisin", "cosine": 0.7023322582244873}, {"x": 2.3981916664108165, "y": -2.093595907878955, "word": "governed", "role": "voisin", "cosine": 0.6998133659362793}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

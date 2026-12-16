@@ -1,0 +1,18 @@
+# Environnement
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Sorties volumineuses ou régénérables
+reports/projector/
+*.model
+*.npy
+
+# LaTeX
+reports/rapport/*.aux
+reports/rapport/*.log
+reports/rapport/*.out
+reports/rapport/rapport.pdf

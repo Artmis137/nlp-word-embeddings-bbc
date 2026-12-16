@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "hconcat": [{"layer": [{"mark": {"type": "circle", "color": "#005293", "size": 120}, "encoding": {"tooltip": [{"field": "word", "type": "nominal"}], "x": {"field": "x", "title": "PCA 1", "type": "quantitative"}, "y": {"field": "y", "title": "PCA 2", "type": "quantitative"}}, "name": "view_3ac08a3ab9045668_0"}, {"mark": {"type": "text", "align": "left", "dx": 7, "dy": 3, "fontSize": 13}, "encoding": {"text": {"field": "word", "type": "nominal"}, "tooltip": [{"field": "word", "type": "nominal"}], "x": {"field": "x", "title": "PCA 1", "type": "quantitative"}, "y": {"field": "y", "title": "PCA 2", "type": "quantitative"}}}], "data": {"name": "data-fc58d3296718efb07a7a9c0a129e811c"}, "height": 380, "title": "Genre et royaut\u00e9 (Google News)", "width": 380}, {"layer": [{"mark": {"type": "circle", "color": "#005293", "size": 120}, "encoding": {"tooltip": [{"field": "word", "type": "nominal"}], "x": {"field": "x", "title": "PCA 1", "type": "quantitative"}, "y": {"field": "y", "title": "PCA 2", "type": "quantitative"}}, "name": "view_a206c9618d594332_1"}, {"mark": {"type": "text", "align": "left", "dx": 7, "dy": 3, "fontSize": 13}, "encoding": {"text": {"field": "word", "type": "nominal"}, "tooltip": [{"field": "word", "type": "nominal"}], "x": {"field": "x", "title": "PCA 1", "type": "quantitative"}, "y": {"field": "y", "title": "PCA 2", "type": "quantitative"}}}], "data": {"name": "data-e8a60ab08c4941cd08e430cca1f273bd"}, "height": 380, "title": "Pays et capitales (Google News)", "width": 380}], "params": [{"name": "zoom_6", "select": {"type": "interval"}, "bind": "scales", "views": ["view_3ac08a3ab9045668_0"]}, {"name": "zoom_7", "select": {"type": "interval"}, "bind": "scales", "views": ["view_a206c9618d594332_1"]}], "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-fc58d3296718efb07a7a9c0a129e811c": [{"x": 0.5464839738424703, "y": 0.6847018414779668, "word": "man"}, {"x": 0.7064116742344668, "y": 1.0208424538209158, "word": "woman"}, {"x": -2.2103899008322916, "y": -0.20786090203583837, "word": "king"}, {"x": -2.141196405391922, "y": 0.34739943300710896, "word": "queen"}, {"x": 0.5613198051853345, "y": -1.7243756374226695, "word": "uncle"}, {"x": 0.7249149514082884, "y": -1.5034844225332795, "word": "aunt"}, {"x": 0.9214988610631896, "y": 0.4882678994586898, "word": "boy"}, {"x": 0.8909570404904641, "y": 0.8945093342271078, "word": "girl"}], "data-e8a60ab08c4941cd08e430cca1f273bd": [{"x": 0.0372669577131559, "y": -0.23200063032723015, "word": "france"}, {"x": -0.05743036329144944, "y": 1.4491088281341107, "word": "paris"}, {"x": 1.049345599525681, "y": -0.4170379334308769, "word": "italy"}, {"x": 0.15123264016404342, "y": 0.5772463032598505, "word": "rome"}, {"x": -0.4882442645797484, "y": -0.26297018612243767, "word": "germany"}, {"x": -0.8437029953851609, "y": 1.7407918111142178, "word": "berlin"}, {"x": 1.1270671425895495, "y": -0.4857418614103122, "word": "spain"}, {"x": 1.8337432399671874, "y": -0.44471082345908297, "word": "madrid"}, {"x": -1.6866632435404645, "y": -1.7459024498228082, "word": "japan"}, {"x": -1.1226147131627966, "y": -0.17878305793543067, "word": "tokyo"}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+[project]
+name = "word-embeddings-bbc"
+version = "0.1.0"
+description = "Embeddings statiques (Word2Vec, fastText) sur BBC News : visualisation, analogies, clustering et classification."
+readme = "README.md"
+authors = [
+    { name = "Mamadou NIMAGA" },
+    { name = "Yhan YOUNTADA" },
+]
+requires-python = ">=3.12"
+dependencies = [
+    "altair>=6.4.0",
+    "gensim>=4.4.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "vl-convert-python>=1.9.0.post1",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "nbconvert>=7.18.0",
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/word_embeddings_bbc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*.ipynb" = ["E402"]

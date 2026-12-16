@@ -1,0 +1,89 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\setlist{nosep,leftmargin=*}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.4em}{}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries TP2 NLP -- Word embeddings statiques : Word2Vec et fastText}\\[2pt]
+Mamadou NIMAGA \quad et \quad Yhan YOUNTADA \hfill M1 MLSD
+\end{center}
+
+\section{Objectif}
+Un \emph{word embedding} statique associe à chaque mot un seul vecteur dense, quel que soit
+son contexte. Sur le corpus BBC News (2\,225 articles, 5 rubriques : business, entertainment,
+politics, sport, tech), nous comparons un Word2Vec pré-entraîné (Google News, 3\,M de mots,
+300 dimensions) à un Word2Vec et un fastText appris uniquement sur les articles d'entraînement BBC
+(split stratifié 75/25 : 1\,668 / 557).
+
+\section{Ce que nous avons fait et compris}
+\begin{itemize}
+  \item \textbf{Prétraitement et mots-clés.} Tokenisation en minuscules, sans ponctuation ni
+  stopwords (sinon ils polluent l'espace, puisque le vecteur ne dépend pas du contexte).
+  Les mots-clés par rubrique sont obtenus par TF-IDF moyen dans la rubrique moins TF-IDF moyen
+  hors rubrique (\emph{oil, shares} ; \emph{blair, election} ; \emph{chelsea, rugby}\dots).
+  \item \textbf{Visualisation (PCA, t-SNE).} La PCA conserve la structure globale mais mélange les
+  rubriques ; t-SNE fait mieux ressortir les voisinages locaux. Avec les modèles appris sur BBC,
+  les rubriques forment des groupes nettement plus séparés qu'avec Google News.
+  \item \textbf{Le voisinage dépend du corpus.} Dans Google News (web), \emph{football} est
+  entouré d'autres sports et de fautes de frappe (\emph{footbal}, \emph{fooball}), chacune ayant
+  son propre vecteur. Dans BBC, ses voisins sont bruités (\emph{nfl}, \emph{ibrox}, mais aussi
+  \emph{disgrace}) : 1\,700 articles ne suffisent pas à stabiliser le voisinage d'un mot isolé.
+  Un vecteur résume les contextes vus pendant l'apprentissage, pas un « sens absolu » du mot.
+  \item \textbf{Analogies.} \emph{king -- man + woman} $\rightarrow$ \emph{queen} fonctionne, mais
+  \emph{paris -- france + italy} donne \emph{lohan, madrid}\dots\ et pas \emph{rome}. Les analogies
+  sont des régularités statistiques, pas une propriété garantie.
+  \item \textbf{Word2Vec vs fastText.} Word2Vec n'a aucun vecteur pour un mot absent du vocabulaire.
+  fastText construit le vecteur à partir des n-grammes de caractères (3 à 6) : la faute
+  \emph{goverment} retombe sur \emph{government, governments, governmental}, et \emph{footballer}
+  est proche de \emph{football, footballers}. Ses limites : \emph{brexit} (inconnu en 2004--2005)
+  obtient un vecteur, mais ses voisins (\emph{breakneck, brewery}) n'ont aucun sens.
+  \item \textbf{Représentation d'un article} = moyenne des vecteurs de ses tokens, puis KMeans
+  (5 clusters, labels réalignés par l'algorithme hongrois) et régression logistique.
+\end{itemize}
+
+\section{Résultats}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Représentation & KMeans (accuracy) & Régr. logistique (accuracy) & F1 macro \\
+\midrule
+Word2Vec Google News & 0,901 & 0,961 & 0,959 \\
+Word2Vec BBC         & \textbf{0,946} & \textbf{0,980} & \textbf{0,980} \\
+fastText BBC         & 0,931 & 0,978 & 0,978 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Les modèles appris sur le corpus cible battent Google News malgré bien moins de données : leurs
+vecteurs sont adaptés au vocabulaire et aux rubriques de la BBC. Sport est presque parfaitement
+séparé ; business et politics restent les rubriques les plus confondues (budget, gouvernement,
+marchés).
+
+\section{Problème rencontré : la cellule d'entraînement Word2Vec}
+Notre première exécution donnait des voisins aléatoires pour \emph{footballer} et une accuracy de
+0,230 pour Word2Vec et fastText BBC : c'est la proportion de la classe majoritaire, le classifieur
+prédisait toujours la même rubrique. Les vecteurs étaient restés à leur initialisation aléatoire,
+et leur moyenne, presque nulle, ne portait aucune information. En réexécutant tout le notebook
+dans l'ordre, dans un environnement propre géré par \texttt{uv} (Python 3.12, gensim 4.4.0),
+l'entraînement fonctionne et donne les résultats ci-dessus. Le code n'était donc pas en cause :
+le problème venait de l'état du kernel. Leçon : redémarrer le kernel et tout réexécuter avant de
+conclure, et vérifier qu'un modèle a bien appris (voisins cohérents) avant de l'évaluer.
+
+\section{Conclusion}
+Les embeddings statiques capturent bien la sémantique du corpus sur lequel ils sont appris, et une
+simple moyenne de vecteurs suffit à classer les articles BBC à environ 98\,\%. Leur limite principale
+est l'absence de contexte : un mot polysémique n'a qu'un vecteur. fastText atténue le problème des
+mots inconnus grâce aux n-grammes de caractères, et les modèles contextuels (transformers) lèvent
+cette limite.
+
+\end{document}
